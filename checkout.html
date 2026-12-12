@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1F4B">
+
+<title>Checkout | JelajahNusa</title>
+<meta name="description" content="Complete your JelajahNusa digital travel guide order.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0B1F4B;
+  --dark: #081A40;
+  --blue: #173B78;
+  --gold: #E8B94F;
+  --cream: #F8F7F3;
+  --white: #FFFFFF;
+  --text: #1B2942;
+  --muted: #7B8495;
+  --border: #E5E9F0;
+  --shadow: 0 12px 35px rgba(11,31,75,.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid rgba(11,31,75,.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #566176;
+}
+
+.nav-links a:hover {
+  color: var(--navy);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.lang-toggle:hover {
+  border-color: var(--navy);
+  background: #F4F6FA;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 26px;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 70px 0 90px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(232,185,79,.2);
+  border-radius: 50%;
+  right: -100px;
+  top: -220px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(232,185,79,.07);
+  border-radius: 50%;
+  right: 100px;
+  bottom: -220px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.2;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #D2DAE9;
+  max-width: 590px;
+  font-size: 15px;
+}
+
+/* CHECKOUT */
+.checkout-section {
+  padding: 65px 0 90px;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.checkout-card,
+.summary-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.checkout-card {
+  padding: 35px;
+}
+
+.summary-card {
+  padding: 30px;
+  position: sticky;
+  top: 100px;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  color: var(--navy);
+  letter-spacing: -.7px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-group {
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.form-group label span {
+  color: #D9534F;
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  transition: .2s;
+}
+
+.form-control:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(23,59,120,.08);
+}
+
+textarea.form-control {
+  min-height: 100px;
+  resize: vertical;
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.helper-text {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* EBOOK OPTIONS */
+.ebook-options {
+  display: grid;
+  gap: 12px;
+}
+
+.ebook-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: .25s;
+  background: white;
+}
+
+.ebook-option:hover {
+  border-color: var(--gold);
+  background: #FFFCF5;
+}
+
+.ebook-option:has(input:checked) {
+  border-color: var(--navy);
+  background: #F5F7FC;
+  box-shadow: 0 0 0 2px rgba(11,31,75,.04);
+}
+
+.ebook-option input {
+  width: 17px;
+  height: 17px;
+  margin-top: 4px;
+  accent-color: var(--navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ebook-details {
+  flex: 1;
+}
+
+.ebook-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.ebook-description {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ebook-price {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.bundle-option {
+  background: #FFFCF5;
+  border-color: #E8D8A7;
+}
+
+.bundle-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+/* SUMMARY */
+.summary-card h3 {
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.summary-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.book-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F1DF;
+  color: var(--navy);
+  font-size: 25px;
+  border-radius: 14px;
+  margin-bottom: 17px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.summary-item span {
+  color: var(--muted);
+}
+
+.summary-item strong {
+  color: var(--navy);
+  text-align: right;
+}
+
+#summaryBook {
+  text-align: right;
+  max-width: 65%;
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.total-row span {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.total-row strong {
+  color: var(--navy);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.checkout-button {
+  width: 100%;
+  border: none;
+  background: var(--navy);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.checkout-button:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.checkout-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.whatsapp-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 14px;
+  background: #F5F8F4;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #647365;
+}
+
+.whatsapp-note strong {
+  color: #315B3A;
+}
+
+.secure-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--dark);
+  color: white;
+  padding: 35px 0 20px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding-bottom: 25px;
+}
+
+.footer-brand {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.footer-brand span {
+  color: var(--gold);
+}
+
+.footer-description {
+  color: #B8C3D7;
+  font-size: 11px;
+  max-width: 370px;
+  margin-top: 6px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 11px;
+  color: #D3DCEC;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #AAB7CE;
+  font-size: 10px;
+}
+
+/* FLOATING WHATSAPP */
+.wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, .38);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.wa-float:hover {
+  background: #20BD5A;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, .48);
+}
+
+.wa-float svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    position: static;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-inner {
+    min-height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 22px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 20px rgba(11,31,75,.05);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 55px 0 65px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .checkout-section {
+    padding: 40px 0 60px;
+  }
+
+  .checkout-card,
+  .summary-card {
+    padding: 23px;
+    border-radius: 17px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ebook-option {
+    flex-wrap: wrap;
+  }
+
+  .ebook-price {
+    margin-left: 30px;
+  }
+
+  .footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .wa-float {
+    bottom: 18px;
+    right: 18px;
+    padding: 13px;
+  }
+
+  .wa-float span {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Jelajah<span>Nusa</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="destinasi.html">Destinations</a>
+      <a href="panduan.html">E-Books</a>
+      <a href="packages.html">Travel Packages</a>
+      <a href="assistant.html">Virtual Assistant</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">
+        🌐 <strong>MY</strong> / ID
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">JELAJAHNUSA DIGITAL GUIDE</span>
+      <h1>Your Journey to Indonesia <span>Starts Here.</span></h1>
+      <p>
+        Choose your favorite travel guides or get the complete bundle.
+        Fill in your details and continue your order through WhatsApp.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="checkout-section">
+  <div class="container">
+    <div class="checkout-grid">
+
+      <!-- CUSTOMER FORM -->
+      <div class="checkout-card">
+        <div class="section-heading">
+          <h2>Customer Information</h2>
+          <p>Please provide your details so we can process your order.</p>
+        </div>
+
+        <form id="checkoutForm">
+
+          <div class="form-group">
+            <label for="fullName">Full Name <span>*</span></label>
+            <input type="text" id="fullName" class="form-control"
+              placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span>*</span></label>
+              <input type="email" id="email" class="form-control"
+                placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">WhatsApp Number <span>*</span></label>
+              <input type="tel" id="phone" class="form-control"
+                placeholder="+60 12-345 6789" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="country">Country <span>*</span></label>
+              <select id="country" class="form-control" required>
+                <option value="">Select your country</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="Indonesia">Indonesia</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="city">City <span>*</span></label>
+              <input type="text" id="city" class="form-control"
+                placeholder="Your city" required>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="section-heading">
+            <h2>Choose Your E-Books</h2>
+            <p>Select one or more guides. You can also choose the complete bundle.</p>
+          </div>
+
+          <div class="form-group">
+            <label>Select Your Travel Guides <span>*</span></label>
+
+            <div class="ebook-options">
+
+              <label class="ebook-option">
+                <input type="checkbox" class="ebook-checkbox"
+                  value="HELLO, INDONESIA! The Malaysian Traveller's Guide to Indonesia"
+                  data-price="25">
+
+                <div class="ebook-details">
+                  <div class="ebook-title">
+                    HELLO, INDONESIA!
+                  </div>
+                  <div class="ebook-description">
+                    The Malaysian Traveller's Guide to Indonesia
+                  </div>
+                </div>
+
+                <div class="ebook-price">RM25</div>
+              </label>
+
+              <label class="ebook-option">
+                <input type="checkbox" class="ebook-checkbox"
+                  value="Panduan Snorkeling & Diving di Indonesia"
+                  data-price="20">
+
+                <div class="ebook-details">
+                  <div class="ebook-title">
+                    Snorkeling & Diving Guide
+                  </div>
+                  <div class="ebook-description">
+                    Explore Indonesia's underwater destinations.
+                  </div>
+                </div>
+
+                <div class="ebook-price">RM20</div>
+              </label>
+
+              <label class="ebook-option">
+                <input type="checkbox" class="ebook-checkbox"
+                  value="Hiking in Indonesia — JelajahNusa Travel Guide"
+                  data-price="20">
+
+                <div class="ebook-details">
+                  <div class="ebook-title">
+                    Hiking in Indonesia
+                  </div>
+                  <div class="ebook-description">
+                    A travel guide for Indonesian mountain adventures.
+                  </div>
+                </div>
+
+                <div class="ebook-price">RM20</div>
+              </label>
+
+              <label class="ebook-option">
+                <input type="checkbox" class="ebook-checkbox"
+                  value="Indonesia Travel Essentials Guide"
+                  data-price="15">
+
+                <div class="ebook-details">
+                  <div class="ebook-title">
+                    Indonesia Travel Essentials
+                  </div>
+                  <div class="ebook-description">
+                    Essential information for your journey.
+                  </div>
+                </div>
+
+                <div class="ebook-price">RM15</div>
+              </label>
+
+              <label class="ebook-option bundle-option">
+                <input type="checkbox" id="bundleCheckbox"
+                  value="JelajahNusa Complete Travel Guide Bundle"
+                  data-price="60">
+
+                <div class="ebook-details">
+                  <span class="bundle-badge">COMPLETE BUNDLE</span>
+                  <div class="ebook-title">
+                    JelajahNusa Complete Travel Guide Bundle
+                  </div>
+                  <div class="ebook-description">
+                    Get all 4 travel guides in one complete package.
+                  </div>
+                </div>
+
+                <div class="ebook-price">RM60</div>
+              </label>
+
+            </div>
+
+            <small class="helper-text">
+              Select individual e-books or choose the complete bundle.
+              The bundle cannot be combined with individual e-books.
+            </small>
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" class="form-control"
+              placeholder="Any additional information or questions? (Optional)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="delivery">Preferred E-Book Delivery <span>*</span></label>
+            <select id="delivery" class="form-control" required>
+              <option value="">Select delivery method</option>
+              <option value="Email">Email</option>
+              <option value="WhatsApp">WhatsApp</option>
+            </select>
+          </div>
+
+          <div class="whatsapp-note">
+            <span>✦</span>
+            <div>
+              <strong>Manual Digital Delivery</strong><br>
+              Your e-book will be sent manually by the JelajahNusa team
+              after your order has been confirmed.
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <aside class="summary-card">
+        <div class="book-icon">📖</div>
+
+        <h3>Order Summary</h3>
+        <p class="summary-subtitle">Review your selected digital guides.</p>
+
+        <div class="summary-item">
+          <span>Selected E-Books</span>
+          <strong id="summaryBook">Not selected</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Total Items</span>
+          <strong id="summaryQuantity">0</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Delivery</span>
+          <strong>Digital</strong>
+        </div>
+
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="summaryTotal">RM0.00</strong>
+        </div>
+
+        <button type="submit" form="checkoutForm"
+          class="checkout-button" id="checkoutButton">
+          Checkout via WhatsApp ↗
+        </button>
+
+        <p class="secure-note">
+          Your order details will be sent directly to our WhatsApp.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Jelajah<span>Nusa</span></div>
+        <p class="footer-description">
+          Your digital travel companion to discovering the beauty of Indonesia.
+          Made for curious travellers ready to explore more.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="destinasi.html">Destinations</a>
+        <a href="panduan.html">E-Books</a>
+        <a href="packages.html">Travel Packages</a>
+        <a href="assistant.html">Virtual Assistant</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 JelajahNusa. All rights reserved.</span>
+      <span>Discover Indonesia, Your Way.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/6285281029801?text=Halo%20JelajahNusa!%20Saya%20tertarik%20mengetahui%20lebih%20lanjut%20tentang%20panduan%20wisata%20Indonesia."
+   class="wa-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat WhatsApp dengan JelajahNusa">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.788-1.78a12.74 12.74 0 0 0 6.116 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.438h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.028 1.056 1.076-3.928-.252-.402a10.583 10.583 0 0 1-1.622-5.654c0-5.862 4.77-10.632 10.634-10.632 2.84 0 5.51 1.106 7.516 3.114a10.562 10.562 0 0 1 3.112 7.522c0 5.864-4.772 10.634-10.64 10.634zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+  </svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<script>
+/* =========================================
+   JELAJAHNUSA WHATSAPP CHECKOUT CONFIG
+========================================= */
+
+const WHATSAPP_NUMBER = "6285281029801";
+
+/* MOBILE NAVIGATION */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+/* EBOOK SELECTION */
+const ebookCheckboxes = document.querySelectorAll(".ebook-checkbox");
+const bundleCheckbox = document.getElementById("bundleCheckbox");
+
+const summaryBook = document.getElementById("summaryBook");
+const summaryQuantity = document.getElementById("summaryQuantity");
+const summaryTotal = document.getElementById("summaryTotal");
+const checkoutButton = document.getElementById("checkoutButton");
+
+function formatPrice(price) {
+  return "RM" + Number(price).toFixed(2);
+}
+
+/* BUNDLE AND INDIVIDUAL SELECTION */
+ebookCheckboxes.forEach(checkbox => {
+  checkbox.addEventListener("change", () => {
+    if (checkbox.checked) {
+      bundleCheckbox.checked = false;
+    }
+
+    updateSummary();
+  });
+});
+
+bundleCheckbox.addEventListener("change", () => {
+  if (bundleCheckbox.checked) {
+    ebookCheckboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+  }
+
+  updateSummary();
+});
+
+/* UPDATE ORDER SUMMARY */
+function getSelectedEbooks() {
+  if (bundleCheckbox.checked) {
+    return [{
+      name: bundleCheckbox.value,
+      price: Number(bundleCheckbox.dataset.price)
+    }];
+  }
+
+  return Array.from(ebookCheckboxes)
+    .filter(checkbox => checkbox.checked)
+    .map(checkbox => ({
+      name: checkbox.value,
+      price: Number(checkbox.dataset.price)
+    }));
+}
+
+function updateSummary() {
+  const selectedEbooks = getSelectedEbooks();
+
+  const total = selectedEbooks.reduce((sum, ebook) => {
+    return sum + ebook.price;
+  }, 0);
+
+  if (selectedEbooks.length === 0) {
+    summaryBook.textContent = "Not selected";
+  } else {
+    summaryBook.textContent = selectedEbooks
+      .map(ebook => ebook.name)
+      .join("\n");
+  }
+
+  summaryQuantity.textContent = selectedEbooks.length;
+  summaryTotal.textContent = formatPrice(total);
+
+  checkoutButton.disabled = selectedEbooks.length === 0;
+}
+
+updateSummary();
+
+/* WHATSAPP CHECKOUT */
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const country = document.getElementById("country").value;
+  const city = document.getElementById("city").value.trim();
+  const notes = document.getElementById("notes").value.trim() || "-";
+  const delivery = document.getElementById("delivery").value;
+
+  const selectedEbooks = getSelectedEbooks();
+
+  if (selectedEbooks.length === 0) {
+    alert("Please select at least one e-book.");
+    return;
+  }
+
+  const total = selectedEbooks.reduce((sum, ebook) => {
+    return sum + ebook.price;
+  }, 0);
+
+  const orderID = "JN-" + Date.now().toString().slice(-8);
+
+  const ebookList = selectedEbooks.map((ebook, index) => {
+    return `${index + 1}. ${ebook.name} — ${formatPrice(ebook.price)}`;
+  }).join("\n");
+
+  const message =
+`Hello JelajahNusa! I would like to place an e-book order.
+
+*ORDER DETAILS*
+Order ID: ${orderID}
+
+*CUSTOMER INFORMATION*
+Full Name: ${fullName}
+Email: ${email}
+WhatsApp: ${phone}
+Country: ${country}
+City: ${city}
+
+*E-BOOK ORDER*
+${ebookList}
+
+Total Items: ${selectedEbooks.length}
+Total Price: *${formatPrice(total)}*
+
+Preferred Delivery: ${delivery}
+Additional Notes: ${notes}
+
+I would like to confirm my order.
+Please provide the next steps for payment and e-book delivery.
+
+Thank you!`;
+
+  const whatsappURL =
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+</script>
+<script src="lang.js"></script>
+
+</body>
+</html>
