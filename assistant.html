@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1F4B">
+<title>Virtual Assistant | JelajahNusa</title>
+<meta name="description" content="JelajahNusa Virtual Assistant – Your digital travel companion for discovering Indonesia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#0B1F4B;
+  --dark:#081A40;
+  --blue:#173B78;
+  --gold:#E8B94F;
+  --cream:#F8F7F2;
+  --white:#FFFFFF;
+  --ink:#172642;
+  --muted:#788397;
+  --line:#E8E8E3;
+  --pale:#F0F2F7;
+  --green:#15966A;
+  --radius:18px;
+  --shadow:0 14px 40px rgba(11,31,75,.07);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.7;
+}
+
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.wrap{
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* NAVIGATION */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav-inner{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.logo{
+  font-size:1.25rem;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:-.8px;
+}
+
+.logo span{color:var(--gold)}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.nav-links a{
+  font-size:.82rem;
+  font-weight:700;
+  color:#596579;
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{color:var(--blue)}
+
+.lang-toggle{
+  background:none;
+  border:1px solid var(--line);
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:.77rem;
+  font-weight:700;
+  color:var(--navy);
+  transition:.2s;
+  white-space:nowrap;
+}
+
+.lang-toggle:hover{
+  border-color:var(--navy);
+  background:var(--pale);
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:8px;
+  padding:12px 21px;
+  font-weight:800;
+  font-size:.84rem;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(.97);
+}
+
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-navy{background:var(--navy);color:white}
+.btn-outline{background:white;color:var(--navy);border:1px solid var(--line)}
+.btn-small{padding:9px 15px;font-size:.77rem}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  font-size:1.6rem;
+  color:var(--navy);
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:94px 0 105px;
+  background:linear-gradient(120deg,#071630 0%,#0B1F4B 55%,#173B78 100%);
+  color:white;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:480px;
+  height:480px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  right:-110px;
+  top:-190px;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),
+             0 0 0 90px rgba(255,255,255,.02);
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:rgba(232,185,79,.12);
+  filter:blur(65px);
+  right:18%;
+  bottom:-150px;
+}
+
+.hero-grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:65px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--gold);
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:19px;
+}
+
+.eyebrow:before{
+  content:"";
+  width:27px;
+  height:2px;
+  background:var(--gold);
+}
+
+.hero h1{
+  font-size:clamp(2.7rem,5vw,4.4rem);
+  font-weight:800;
+  line-height:1.13;
+  letter-spacing:-2.5px;
+  max-width:650px;
+  margin-bottom:23px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero-copy{
+  max-width:540px;
+  color:#D5DFEF;
+  font-size:.94rem;
+  line-height:1.95;
+  margin-bottom:30px;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.hero-note{
+  margin-top:24px;
+  color:#C1CEE3;
+  font-size:.74rem;
+}
+
+.hero-note span{
+  color:var(--gold);
+  margin-right:6px;
+}
+
+/* HERO CHAT PREVIEW */
+.assistant-visual{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 25px 70px rgba(0,0,0,.2);
+  backdrop-filter:blur(10px);
+}
+
+.visual-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.visual-profile{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar{
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:1.35rem;
+}
+
+.visual-profile b{
+  display:block;
+  font-size:.87rem;
+}
+
+.visual-profile small{
+  color:#C9D7EB;
+  font-size:.68rem;
+}
+
+.online{
+  font-size:.68rem;
+  color:#B9F4D8;
+}
+
+.online:before{
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#42D69C;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+.visual-chat{
+  padding:24px 0 15px;
+  display:grid;
+  gap:15px;
+}
+
+.chat-bubble{
+  padding:13px 15px;
+  border-radius:13px;
+  font-size:.74rem;
+  line-height:1.8;
+  max-width:88%;
+}
+
+.chat-bubble.bot{
+  background:white;
+  color:var(--ink);
+  border-bottom-left-radius:4px;
+}
+
+.chat-bubble.user{
+  background:var(--gold);
+  color:var(--navy);
+  margin-left:auto;
+  border-bottom-right-radius:4px;
+}
+
+.visual-input{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:white;
+  border-radius:10px;
+  padding:11px 13px;
+  color:#9AA6B8;
+  font-size:.7rem;
+}
+
+.visual-send{
+  width:31px;
+  height:31px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:white;
+}
+
+/* GENERAL SECTIONS */
+.section{padding:82px 0}
+.section-white{background:white}
+
+.section-heading{
+  text-align:center;
+  max-width:690px;
+  margin:0 auto 43px;
+}
+
+.section-heading .eyebrow{
+  color:var(--blue);
+  margin-bottom:12px;
+}
+
+.section-heading .eyebrow:before{background:var(--blue)}
+
+h2{
+  font-size:clamp(2rem,3vw,2.75rem);
+  font-weight:800;
+  line-height:1.25;
+  color:var(--navy);
+  letter-spacing:-1.5px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:.85rem;
+  margin-top:14px;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.grid4{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:25px;
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+}
+
+.card-icon{
+  width:51px;
+  height:51px;
+  border-radius:14px;
+  background:var(--pale);
+  display:grid;
+  place-items:center;
+  font-size:1.45rem;
+  margin-bottom:18px;
+}
+
+.card h3{
+  font-size:.98rem;
+  font-weight:800;
+  color:var(--navy);
+  margin-bottom:9px;
+}
+
+.card p{
+  font-size:.79rem;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+/* SERVICES */
+.service-card{min-height:225px}
+
+.service-card .number{
+  color:var(--blue);
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:16px;
+}
+
+.service-card h3{font-size:1rem}
+
+/* CHAT SECTION */
+.chat-section{background:var(--cream)}
+
+.chat-layout{
+  display:grid;
+  grid-template-columns:.75fr 1.25fr;
+  gap:38px;
+  align-items:start;
+}
+
+.chat-intro{padding:20px 0}
+.chat-intro h2{margin-bottom:18px}
+
+.chat-intro>p{
+  font-size:.86rem;
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.benefit-list{
+  display:grid;
+  gap:15px;
+}
+
+.benefit{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:.81rem;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.check{
+  flex:0 0 25px;
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#E2F5EC;
+  color:var(--green);
+  font-size:.75rem;
+}
+
+.chat-panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.chat-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:19px 22px;
+  background:var(--navy);
+  color:white;
+}
+
+.chat-header .visual-profile small{color:#C7D4E9}
+.chat-header .avatar{width:41px;height:41px}
+.chat-header .online{color:#A9E9CB}
+
+.chat-body{
+  height:370px;
+  overflow-y:auto;
+  padding:23px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  background:#FAFAF8;
+}
+
+.message{
+  max-width:84%;
+  padding:12px 15px;
+  border-radius:13px;
+  font-size:.77rem;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.message.bot{
+  background:white;
+  border:1px solid var(--line);
+  border-bottom-left-radius:4px;
+}
+
+.message.user{
+  align-self:flex-end;
+  background:var(--navy);
+  color:white;
+  border-bottom-right-radius:4px;
+}
+
+.message-time{
+  display:block;
+  font-size:.61rem;
+  color:#98A4B5;
+  margin-top:6px;
+}
+
+.quick-area{
+  padding:15px 20px 5px;
+  border-top:1px solid var(--line);
+}
+
+.quick-label{
+  font-size:.66rem;
+  color:var(--muted);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+
+.quick-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.quick-btn{
+  border:1px solid #E2E5EA;
+  background:white;
+  border-radius:30px;
+  padding:8px 12px;
+  color:var(--blue);
+  font-size:.68rem;
+  font-weight:700;
+  transition:.2s;
+}
+
+.quick-btn:hover{
+  background:var(--pale);
+  border-color:var(--blue);
+}
+
+.chat-compose{
+  display:flex;
+  gap:10px;
+  padding:15px 20px 20px;
+}
+
+.chat-compose input{
+  min-width:0;
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:13px 15px;
+  font-size:.78rem;
+  outline:none;
+}
+
+.chat-compose input:focus{border-color:var(--blue)}
+
+.send-btn{
+  border:0;
+  border-radius:9px;
+  width:48px;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:1.1rem;
+  font-weight:900;
+}
+
+.demo-label{
+  text-align:center;
+  color:var(--muted);
+  font-size:.65rem;
+  padding:0 15px 14px;
+}
+
+/* STEPS */
+.steps{counter-reset:step}
+.step-card{position:relative;padding-top:30px}
+
+.step-card:before{
+  counter-increment:step;
+  content:"0" counter(step);
+  display:block;
+  color:var(--gold);
+  font-weight:800;
+  font-size:1.9rem;
+  margin-bottom:15px;
+}
+
+/* HIGHLIGHT */
+.highlight{
+  background:linear-gradient(120deg,var(--dark),var(--navy),#1B417D);
+  border-radius:21px;
+  padding:48px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  overflow:hidden;
+  position:relative;
+}
+
+.highlight:after{
+  content:"✦";
+  position:absolute;
+  right:30%;
+  top:-60px;
+  font-size:190px;
+  color:rgba(255,255,255,.045);
+}
+
+.highlight h2{
+  color:white;
+  max-width:600px;
+}
+
+.highlight p{
+  color:#D2DEF0;
+  margin-top:12px;
+  font-size:.84rem;
+}
+
+.highlight .btn{
+  position:relative;
+  z-index:1;
+  white-space:nowrap;
+}
+
+/* FAQ */
+.faq{
+  max-width:850px;
+  margin:auto;
+}
+
+.faq details{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 21px;
+  margin-bottom:12px;
+}
+
+.faq summary{
+  list-style:none;
+  cursor:pointer;
+  color:var(--navy);
+  font-weight:800;
+  font-size:.83rem;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.faq summary::-webkit-details-marker{display:none}
+
+.faq summary:after{
+  content:"+";
+  color:var(--blue);
+  font-size:1.2rem;
+}
+
+.faq details[open] summary:after{content:"−"}
+
+.faq details p{
+  font-size:.79rem;
+  color:var(--muted);
+  margin-top:13px;
+  line-height:1.85;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  color:#C5D1E5;
+  padding:27px 0;
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.13);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:.69rem;
+  color:#AAB8CE;
+}
+
+/* FLOATING WHATSAPP */
+.wa-float{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:200;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#25D366;
+  color:white;
+  padding:12px 18px;
+  border-radius:50px;
+  font-size:.82rem;
+  font-weight:800;
+  box-shadow:0 8px 25px rgba(37,211,102,.38);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+
+.wa-float:hover{
+  background:#20BD5A;
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(37,211,102,.48);
+}
+
+.wa-float svg{
+  width:24px;
+  height:24px;
+  fill:currentColor;
+  flex-shrink:0;
+}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .nav-links{gap:14px}
+  .nav-links a{font-size:.75rem}
+}
+
+@media(max-width:950px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    background:white;
+    padding:22px;
+    flex-direction:column;
+    align-items:stretch;
+    border-bottom:1px solid var(--line);
+    box-shadow:0 15px 25px rgba(11,31,75,.06);
+  }
+
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+
+  .hero-grid{
+    grid-template-columns:1fr;
+    gap:45px;
+  }
+
+  .assistant-visual{
+    max-width:540px;
+  }
+
+  .chat-layout{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  .wrap{width:min(100% - 30px,1160px)}
+  .hero{padding:65px 0 75px}
+
+  .hero h1{
+    font-size:2.65rem;
+    letter-spacing:-1.8px;
+  }
+
+  .hero-copy{font-size:.86rem}
+  .section{padding:62px 0}
+  .grid3,.grid4{grid-template-columns:1fr}
+  .card{padding:22px}
+
+  .highlight{
+    padding:30px 24px;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .chat-body{
+    height:390px;
+    padding:17px;
+  }
+
+  .message{max-width:92%}
+  .chat-compose{padding:12px}
+  .footer-bottom{flex-direction:column}
+  .hero-actions .btn{width:100%}
+
+  .wa-float{
+    bottom:18px;
+    right:18px;
+    padding:13px;
+  }
+
+  .wa-float span{
+    display:none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo">Jelajah<span>Nusa</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="destinasi.html">Destinations</a>
+      <a href="panduan.html">E-Books</a>
+      <a href="packages.html">Travel Packages</a>
+      <a href="assistant.html" class="active">Virtual Assistant</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button type="button" class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">
+        🌐 <strong>MY</strong> / ID
+      </button>
+      <a href="assistant.html" class="btn btn-gold btn-small">Get Virtual Assistant</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">YOUR TRAVEL COMPANION</div>
+
+      <h1>Your Personal <span>Travel Assistant</span> in Indonesia.</h1>
+
+      <p class="hero-copy">
+        Planning a trip to Indonesia? Let JelajahNusa help you
+        discover destinations, understand travel arrangements, and find
+        the information you need for a smoother journey.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#assistant" class="btn btn-gold">Chat with Our Assistant ↗</a>
+        <a href="#services" class="btn btn-outline">Explore Our Services</a>
+      </div>
+
+      <div class="hero-note">
+        <span>✦</span> Travel guidance made easier for international visitors.
+      </div>
+    </div>
+
+    <div class="assistant-visual">
+      <div class="visual-top">
+        <div class="visual-profile">
+          <div class="avatar">✦</div>
+          <div>
+            <b>JelajahNusa Assistant</b>
+            <small>Your Indonesia Travel Companion</small>
+          </div>
+        </div>
+        <span class="online">Online</span>
+      </div>
+
+      <div class="visual-chat">
+        <div class="chat-bubble bot">
+          Hello! Welcome to JelajahNusa. How can I help you plan your trip to Indonesia?
+        </div>
+
+        <div class="chat-bubble user">
+          I am visiting Indonesia for the first time. Where should I start?
+        </div>
+
+        <div class="chat-bubble bot">
+          Wonderful! I can help you explore destinations, transportation, accommodation, travel documents, and other useful information.
+        </div>
+      </div>
+
+      <div class="visual-input">
+        <span>Ask anything about travelling in Indonesia...</span>
+        <span class="visual-send">➤</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-white" id="services">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">WHAT WE CAN HELP WITH</div>
+      <h2>Everything You Need for a Better Journey</h2>
+      <p>
+        Our Virtual Assistant provides helpful travel information
+        to make preparing for your Indonesia trip easier.
+      </p>
+    </div>
+
+    <div class="grid3">
+      <article class="card service-card">
+        <div class="card-icon">🗺️</div>
+        <div class="number">01 / DESTINATIONS</div>
+        <h3>Destination Recommendations</h3>
+        <p>Discover interesting places, popular attractions, local experiences, and destinations across Indonesia.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="card-icon">✈️</div>
+        <div class="number">02 / TRANSPORTATION</div>
+        <h3>Transportation Guidance</h3>
+        <p>Get information about travelling by plane, train, bus, and other transportation options.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="card-icon">🏨</div>
+        <div class="number">03 / ACCOMMODATION</div>
+        <h3>Accommodation Information</h3>
+        <p>Explore accommodation options and understand important things to consider before booking.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="card-icon">🛂</div>
+        <div class="number">04 / TRAVEL DOCUMENTS</div>
+        <h3>Travel Documents</h3>
+        <p>Find general information about passports, immigration requirements, and preparation before departure.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="card-icon">💳</div>
+        <div class="number">05 / PAYMENT</div>
+        <h3>Payment & Currency</h3>
+        <p>Understand Indonesian Rupiah, payment methods, cashless transactions, and practical payment tips.</p>
+      </article>
+
+      <article class="card service-card">
+        <div class="card-icon">📍</div>
+        <div class="number">06 / TRAVEL TIPS</div>
+        <h3>Local Travel Information</h3>
+        <p>Learn about local customs, useful travel tips, communication, and things to know during your visit.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL ASSISTANT CHAT -->
+<section class="section chat-section" id="assistant">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">LET'S START A CONVERSATION</div>
+      <h2>How Can We Assist You Today?</h2>
+      <p>
+        Ask questions about your upcoming trip. Choose a suggested topic
+        or type your question in the chat below.
+      </p>
+    </div>
+
+    <div class="chat-layout">
+      <div class="chat-intro">
+        <div class="eyebrow">YOUR DIGITAL TRAVEL PARTNER</div>
+        <h2>Travel Planning, Made Simple.</h2>
+        <p>
+          From your first travel preparations to exploring Indonesia,
+          our assistant is designed to help you find useful information
+          in one convenient place.
+        </p>
+
+        <div class="benefit-list">
+          <div class="benefit">
+            <span class="check">✓</span>
+            <span>Easy access to travel information</span>
+          </div>
+          <div class="benefit">
+            <span class="check">✓</span>
+            <span>Guidance for international visitors</span>
+          </div>
+          <div class="benefit">
+            <span class="check">✓</span>
+            <span>Helpful answers to common travel questions</span>
+          </div>
+          <div class="benefit">
+            <span class="check">✓</span>
+            <span>Convenient and simple chat interface</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-panel">
+        <div class="chat-header">
+          <div class="visual-profile">
+            <div class="avatar">✦</div>
+            <div>
+              <b>JelajahNusa Assistant</b>
+              <small>Your Virtual Travel Assistant</small>
+            </div>
+          </div>
+          <span class="online">Available</span>
+        </div>
+
+        <div class="chat-body" id="chatBody" aria-live="polite">
+          <div class="message bot">Hello! 👋 Welcome to JelajahNusa.
+
+I'm your virtual travel assistant. I can help you with information about destinations, transportation, accommodation, travel documents, payments, and more.
+
+What would you like to know about travelling in Indonesia?
+            <span class="message-time">JelajahNusa Assistant</span>
+          </div>
+        </div>
+
+        <div class="quick-area">
+          <div class="quick-label">Suggested questions</div>
+
+          <div class="quick-buttons">
+            <button type="button" class="quick-btn" data-question="What destinations do you recommend in Indonesia?">Popular destinations</button>
+            <button type="button" class="quick-btn" data-question="How can I travel from Kuala Lumpur to Indonesia?">Transportation</button>
+            <button type="button" class="quick-btn" data-question="What travel documents do I need to prepare?">Travel documents</button>
+            <button type="button" class="quick-btn" data-question="What payment methods can I use in Indonesia?">Payment methods</button>
+            <button type="button" class="quick-btn" data-question="What accommodation options are available in Indonesia?">Accommodation</button>
+          </div>
+        </div>
+
+        <form class="chat-compose" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type your travel question here..."
+            autocomplete="off"
+            aria-label="Your message"
+            required
+          >
+          <button type="submit" class="send-btn" aria-label="Send message">➤</button>
+        </form>
+
+        <div class="demo-label">
+          Interactive preview — responses are sample information, not a live AI service.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-white" id="how">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">SIMPLE & CONVENIENT</div>
+      <h2>How Our Virtual Assistant Works</h2>
+      <p>Getting travel information is simple. Just follow these steps.</p>
+    </div>
+
+    <div class="grid4 steps">
+      <article class="card step-card">
+        <div class="card-icon">💬</div>
+        <h3>Start a Conversation</h3>
+        <p>Open the Virtual Assistant and tell us what you need help with.</p>
+      </article>
+
+      <article class="card step-card">
+        <div class="card-icon">🔎</div>
+        <h3>Choose Your Topic</h3>
+        <p>Ask about destinations, transportation, accommodation, or travel preparation.</p>
+      </article>
+
+      <article class="card step-card">
+        <div class="card-icon">📖</div>
+        <h3>Get Helpful Information</h3>
+        <p>Explore guidance and useful information related to your travel questions.</p>
+      </article>
+
+      <article class="card step-card">
+        <div class="card-icon">✈️</div>
+        <h3>Prepare Your Journey</h3>
+        <p>Use the information to plan and prepare for your Indonesia trip.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">WHY JELAJAHNUSA</div>
+      <h2>Your Journey Deserves Better Preparation</h2>
+      <p>
+        We aim to make discovering and preparing for Indonesia
+        more convenient for every traveller.
+      </p>
+    </div>
+
+    <div class="grid3">
+      <article class="card">
+        <div class="card-icon">🌏</div>
+        <h3>Focused on Indonesia</h3>
+        <p>Travel information and guidance centred on destinations and experiences throughout Indonesia.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Traveller-Friendly Guidance</h3>
+        <p>Information presented in a simple and approachable way, especially for visitors exploring Indonesia for the first time.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">✨</div>
+        <h3>One Convenient Place</h3>
+        <p>Access different travel topics and useful preparation information through one platform.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-white" id="contact">
+  <div class="wrap">
+    <div class="highlight">
+      <div>
+        <div class="eyebrow">READY TO EXPLORE?</div>
+        <h2>Let's Make Your Indonesia Trip Easier.</h2>
+        <p>Start a conversation with our Virtual Assistant and get ready for your next adventure.</p>
+      </div>
+
+      <a href="#assistant" class="btn btn-gold">Talk to Our Assistant ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">NEED MORE INFORMATION?</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Find answers to common questions about our Virtual Assistant.</p>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>What is the JelajahNusa Virtual Assistant?</summary>
+        <p>It is a digital travel assistance feature designed to help visitors find useful information about travelling in Indonesia, including destinations, transportation, accommodation, and travel preparation.</p>
+      </details>
+
+      <details>
+        <summary>What topics can I ask about?</summary>
+        <p>You can ask about Indonesian destinations, transportation options, accommodation, travel documents, payment methods, currency, and general travel tips.</p>
+      </details>
+
+      <details>
+        <summary>Is the Virtual Assistant available in multiple languages?</summary>
+        <p>This page is presented in English. Language support can be expanded according to the languages provided by the platform.</p>
+      </details>
+
+      <details>
+        <summary>Can the assistant book flights or accommodation for me?</summary>
+        <p>This Virtual Assistant page is designed for travel information and guidance. Actual bookings and payments must be completed through the relevant booking service.</p>
+      </details>
+
+      <details>
+        <summary>Are the answers always real-time?</summary>
+        <p>Information displayed in this preview is sample content. Important details such as immigration requirements, schedules, prices, and availability should be verified with the relevant official providers.</p>
+      </details>
+
+      <details>
+        <summary>Do I need to create an account to use the assistant?</summary>
+        <p>This preview does not require an account. Account requirements will depend on the final Virtual Assistant service implementation.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 JelajahNusa. All rights reserved.</span>
+      <span>Discover Indonesia, Your Way.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/6285281029801?text=Halo%20JelajahNusa!%20Saya%20tertarik%20mengetahui%20lebih%20lanjut%20tentang%20panduan%20wisata%20Indonesia."
+   class="wa-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat WhatsApp dengan JelajahNusa">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.788-1.78a12.74 12.74 0 0 0 6.116 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.438h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.028 1.056 1.076-3.928-.252-.402a10.583 10.583 0 0 1-1.622-5.654c0-5.862 4.77-10.632 10.634-10.632 2.84 0 5.51 1.106 7.516 3.114a10.562 10.562 0 0 1 3.112 7.522c0 5.864-4.772 10.634-10.64 10.634zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+  </svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<script>
+'use strict';
+
+const $ = (selector, root=document) => root.querySelector(selector);
+const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+
+/* MOBILE NAVIGATION */
+const menuBtn = $('#menuBtn');
+const navLinks = $('#navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+  menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+});
+
+$$('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open navigation');
+  });
+});
+
+/* CHAT RESPONSES — DEMO */
+const responses = [
+  {
+    keywords:['destination','destinations','place','places','visit','where','recommend','recommendation','wisata','tempat'],
+    answer:`Indonesia has many wonderful destinations to explore! 🌏
+
+Here are some popular options:
+
+• Bali — beaches, temples, and cultural experiences.
+• Yogyakarta — heritage, Borobudur, and local cuisine.
+• Bandung — cool weather, nature, and shopping.
+• Labuan Bajo — island scenery and Komodo National Park.
+• Jakarta — city attractions, museums, and shopping.
+
+Would you like recommendations for a specific destination?`
+  },
+  {
+    keywords:['transport','transportation','flight','plane','airplane','train','bus','travel from','airport','kereta','pesawat'],
+    answer:`There are several ways to travel around Indonesia. ✈️
+
+• Flights — useful for travelling between islands and long distances.
+• Trains — available on selected routes, especially in Java.
+• Buses — a practical option for intercity journeys.
+• Local transport — taxis and app-based transport services may be available in many cities.
+
+For international travel from Malaysia, flights are generally the most practical starting point.
+
+Do you have a particular city or route in mind?`
+  },
+  {
+    keywords:['document','documents','passport','visa','immigration','entry','arrival','requirement','dokumen','paspor'],
+    answer:`Before travelling to Indonesia, make sure you prepare your travel documents. 🛂
+
+Common preparations include:
+
+• A valid passport.
+• Checking the latest visa or entry requirements for your nationality.
+• Return or onward travel details, where applicable.
+• Accommodation and travel information.
+• Any additional documents required by immigration authorities.
+
+Requirements can change. Please verify the latest information through official Indonesian immigration channels before departure.`
+  },
+  {
+    keywords:['payment','money','currency','rupiah','cash','card','exchange','exchange rate','qr','qris','bayar','pembayaran'],
+    answer:`Indonesia uses Indonesian Rupiah (IDR / Rp). 💳
+
+Here are some useful payment tips:
+
+• Keep some cash for small purchases.
+• Cards are accepted at many hotels, restaurants, and larger businesses.
+• Digital payment options are available at participating merchants.
+• Check international transaction fees with your bank.
+• Exchange money through reputable providers.
+
+Payment acceptance varies by location, so it is useful to carry more than one payment option.`
+  },
+  {
+    keywords:['hotel','accommodation','stay','staying','hostel','homestay','penginapan','menginap'],
+    answer:`Indonesia offers different accommodation options. 🏨
+
+You can consider:
+
+• Hotels — suitable for different budgets and travel styles.
+• Resorts — popular in holiday destinations such as Bali.
+• Hostels — useful for budget-conscious travellers.
+• Homestays — an opportunity to experience local hospitality.
+• Serviced apartments — suitable for longer stays.
+
+Consider location, transport access, reviews, facilities, and cancellation policies before booking.`
+  },
+  {
+    keywords:['food','eat','restaurant','culinary','cuisine','makanan','kuliner'],
+    answer:`Indonesia is famous for its diverse local cuisine! 🍜
+
+Some dishes worth exploring include:
+
+• Nasi Goreng — Indonesian fried rice.
+• Sate — grilled skewers served with sauce.
+• Rendang — a rich and slow-cooked beef dish.
+• Soto — a traditional Indonesian soup.
+• Gado-Gado — vegetables with peanut sauce.
+
+You can find different regional specialties throughout the country.`
+  },
+  {
+    keywords:['weather','season','climate','rain','best time','cuaca','musim'],
+    answer:`Indonesia generally has a tropical climate with warm temperatures throughout the year. ☀️
+
+There are two main seasons:
+• Dry season — generally around April to October.
+• Rainy season — generally around November to March.
+
+The weather can vary between regions and months. Check a current forecast before planning outdoor activities.`
+  },
+  {
+    keywords:['language','speak','english','bahasa','communication','translate'],
+    answer:`The official language of Indonesia is Bahasa Indonesia. 🇮🇩
+
+Useful expressions:
+• Halo — Hello.
+• Terima kasih — Thank you.
+• Tolong — Please / Help.
+• Berapa harganya? — How much is it?
+• Di mana ...? — Where is ...?
+
+English is understood in many tourist areas, but learning a few Indonesian phrases can make your trip more enjoyable.`
+  },
+  {
+    keywords:['contact','human','person','staff','support','agent','customer service','admin'],
+    answer:`We are happy to help you with your travel preparation. 🤝
+
+For assistance that requires a team member, please use the official contact channel provided by JelajahNusa.
+
+This chat preview does not connect to a live customer service agent.`
+  }
+];
+
+function getResponse(message){
+  const text = message.toLowerCase();
+
+  for(const item of responses){
+    if(item.keywords.some(word => text.includes(word))){
+      return item.answer;
+    }
+  }
+
+  return `Thank you for your question! 😊
+
+I can help with general information about:
+
+• Indonesian destinations and attractions.
+• Flights, trains, and buses.
+• Accommodation options.
+• Passports and travel documents.
+• Currency and payment methods.
+• Food, culture, and local travel tips.
+
+Could you tell me a little more about what you would like to know?
+
+For important or time-sensitive information, please verify details with the relevant official provider.`;
+}
+
+/* CHAT UI */
+function addMessage(text, type){
+  const body = $('#chatBody');
+  const message = document.createElement('div');
+  message.className = 'message ' + type;
+  message.textContent = text;
+
+  const time = document.createElement('span');
+  time.className = 'message-time';
+  time.textContent = type === 'bot' ? 'JelajahNusa Assistant' : 'You';
+
+  message.appendChild(time);
+  body.appendChild(message);
+  body.scrollTop = body.scrollHeight;
+}
+
+function sendMessage(text){
+  const message = text.trim();
+  if(!message) return;
+
+  addMessage(message, 'user');
+  $('#chatInput').value = '';
+
+  const typing = document.createElement('div');
+  typing.className = 'message bot';
+  typing.textContent = 'JelajahNusa Assistant is preparing a response...';
+
+  $('#chatBody').appendChild(typing);
+  $('#chatBody').scrollTop = $('#chatBody').scrollHeight;
+
+  window.setTimeout(() => {
+    typing.remove();
+    addMessage(getResponse(message), 'bot');
+  }, 650);
+}
+
+$('#chatForm').addEventListener('submit', event => {
+  event.preventDefault();
+  sendMessage($('#chatInput').value);
+});
+
+$$('.quick-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    sendMessage(button.dataset.question);
+  });
+});
+
+/* FAQ ACCORDION */
+$$('.faq details').forEach(detail => {
+  detail.addEventListener('toggle', () => {
+    if(detail.open){
+      $$('.faq details').forEach(other => {
+        if(other !== detail) other.open = false;
+      });
+    }
+  });
+});
+</script>
+<script src="lang.js"></script>
+
+</body>
+</html>
