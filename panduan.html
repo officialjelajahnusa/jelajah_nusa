@@ -867,10 +867,9 @@ a{text-decoration:none;color:inherit}
       <span>Total</span>
       <span id="cartTotal">RM0.00</span>
     </div>
-    <button class="modal-action" onclick="checkout()">Continue to Checkout</button>
+    <button class="modal-action" onclick="checkout()">Continue to Checkout via WhatsApp ↗</button>
     <p class="checkout-note">
-      Demo checkout: connect your preferred payment gateway and
-      digital delivery system before accepting real orders.
+      Your selected e-books and total amount will be sent directly to our WhatsApp for manual digital delivery.
     </p>
   </div>
 </div>
@@ -1185,18 +1184,23 @@ function checkout(){
     return;
   }
 
-  const summary = cart.map(item=>
-    `${item.name} × ${item.quantity}`
+  const summary = cart.map((item, index) =>
+    `${index + 1}. ${item.name} (${item.quantity}x) — ${money(item.quantity * 6)}`
   ).join("\n");
 
-  const total = cart.reduce((sum,item)=>sum+item.quantity*6,0);
+  const total = cart.reduce((sum, item) => sum + item.quantity * 6, 0);
 
-  alert(
-    "DEMO CHECKOUT\n\n" +
-    summary +
-    "\n\nTotal: " + money(total) +
-    "\n\nThis is a demo checkout. Connect a payment gateway to accept real orders."
-  );
+  const message =
+`Hello JelajahNusa! I would like to order the following e-books:
+
+${summary}
+
+Total: *${money(total)}* (≈ ${rupiah(total)})
+
+Please let me know the payment and delivery details. Thank you!`;
+
+  const whatsappURL = "https://wa.me/6285281029801?text=" + encodeURIComponent(message);
+  window.open(whatsappURL, "_blank");
 }
 
 function openCart(){
