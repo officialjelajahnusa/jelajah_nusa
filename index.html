@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>JelajahNusa – Discover Indonesia Travel Guides</title>
+<meta name="description" content="Discover Indonesia with JelajahNusa. Explore exclusive digital travel guides, hiking, snorkeling, diving, beautiful destinations and personal virtual travel assistance for Malaysian travellers.">
+<meta name="theme-color" content="#0B1F4B">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F8F7F3;
+  --white: #FFFFFF;
+  --navy: #0B1F4B;
+  --navy-dark: #071630;
+  --blue: #2455A4;
+  --blue-light: #EAF0FA;
+  --gold: #E9B94F;
+  --gold-dark: #A87500;
+  --ink: #0B1F4B;
+  --body: #334155;
+  --muted: #64748B;
+  --line: #E3E7EF;
+  --shadow: 0 8px 28px rgba(11,31,75,.07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: var(--bg);
+  color: var(--body);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  color: var(--gold-dark);
+  font-weight: 800;
+  font-size: .76rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.section-heading p {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  border: none;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #F3CA70;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.65);
+  background: transparent;
+  color: white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--navy);
+}
+
+.btn-blue {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-blue:hover {
+  background: var(--blue);
+  color: white;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo {
+  color: white;
+  font-size: 1.35rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  margin-left: auto;
+}
+
+.nav-menu a {
+  font-size: .79rem;
+  color: #EAF0FA;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.language {
+  color: white;
+  font-size: .8rem;
+  font-weight: 700;
+  background: none;
+  border: 1px solid rgba(255,255,255,.28);
+  padding: 7px 12px;
+  border-radius: 20px;
+  transition: .2s;
+}
+
+.language:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.nav-actions .btn {
+  padding: 10px 16px;
+  font-size: .78rem;
+}
+
+#burger {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 1.7rem;
+}
+
+#mobile-menu {
+  display: none;
+  padding: 10px 22px 20px;
+  background: var(--navy);
+}
+
+#mobile-menu a {
+  display: block;
+  color: white;
+  padding: 10px 0;
+  font-size: .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+#mobile-menu a:hover,
+#mobile-menu a.active {
+  color: var(--gold);
+}
+
+.mobile-lang-btn {
+  margin-top: 14px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.28);
+  padding: 9px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(5,19,52,.92), rgba(11,31,75,.65)),
+    url("https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+.hero-content {
+  padding: 110px 0 120px;
+  max-width: 780px;
+}
+
+.hero-label {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid rgba(233,185,79,.55);
+  background: rgba(233,185,79,.1);
+  border-radius: 50px;
+  padding: 7px 14px;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #EAF0FA;
+  max-width: 630px;
+  margin: 22px 0 30px;
+  font-size: 1.03rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* INTRODUCTION */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.intro-image {
+  position: relative;
+}
+
+.intro-image img {
+  height: 440px;
+  border-radius: 18px;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(11,31,75,.85);
+  color: white;
+  font-size: .85rem;
+}
+
+.intro-content h2 {
+  color: var(--navy);
+  font-size: 2.25rem;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.intro-content p {
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.intro-list {
+  margin-top: 20px;
+  list-style: none;
+}
+
+.intro-list li {
+  padding: 8px 0;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* DESTINATIONS */
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.destination-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  min-height: 330px;
+  background: var(--navy);
+}
+
+.destination-card img {
+  position: absolute;
+  height: 100%;
+  transition: transform .5s;
+}
+
+.destination-card:hover img {
+  transform: scale(1.07);
+}
+
+.destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, rgba(5,19,52,.88));
+}
+
+.destination-info {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  padding: 22px;
+  color: white;
+}
+
+.destination-info span {
+  color: var(--gold);
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.destination-info h3 {
+  font-size: 1.35rem;
+  margin: 5px 0;
+}
+
+.destination-info p {
+  color: #EAF0FA;
+  font-size: .83rem;
+}
+
+/* EXPERIENCE */
+
+.experience-section {
+  background: var(--navy);
+}
+
+.experience-section .section-heading h2,
+.experience-section .section-heading p {
+  color: white;
+}
+
+.experience-section .section-heading p {
+  opacity: .8;
+}
+
+.experience-section .eyebrow {
+  color: var(--gold);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.experience-card {
+  background: #173568;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.experience-card img {
+  height: 210px;
+}
+
+.experience-content {
+  padding: 22px;
+}
+
+.experience-content h3 {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.experience-content p {
+  color: #CFD9EA;
+  font-size: .87rem;
+}
+
+/* EBOOK COLLECTION */
+
+.ebook-section {
+  background: white;
+}
+
+.ebook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ebook-card {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: white;
+  transition: .2s;
+}
+
+.ebook-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.ebook-card img {
+  height: 185px;
+}
+
+.ebook-info {
+  padding: 19px;
+}
+
+.ebook-number {
+  color: var(--gold-dark);
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ebook-info h3 {
+  color: var(--navy);
+  font-size: 1rem;
+  margin: 7px 0;
+}
+
+.ebook-info p {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* PACKAGES */
+
+.package-section {
+  background: var(--bg);
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.package-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.package-card.featured {
+  border: 2px solid var(--gold);
+  transform: translateY(-9px);
+}
+
+.package-label {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 30px;
+  background: var(--blue-light);
+  color: var(--blue);
+  padding: 6px 12px;
+  font-size: .7rem;
+  font-weight: 800;
+  margin-bottom: 17px;
+}
+
+.featured .package-label {
+  background: #FFF3D3;
+  color: #805B00;
+}
+
+.package-card h3 {
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+
+.package-subtitle {
+  color: var(--muted);
+  font-size: .83rem;
+  margin-top: 5px;
+}
+
+.price {
+  color: var(--navy);
+  font-size: 2.15rem;
+  font-weight: 800;
+  margin-top: 20px;
+  line-height: 1.2;
+}
+
+.price small {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.price-myr {
+  color: var(--gold-dark);
+  font-weight: 800;
+  font-size: .88rem;
+  margin: 7px 0 20px;
+}
+
+.package-divider {
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 20px;
+}
+
+.package-card h4 {
+  color: var(--navy);
+  font-size: .85rem;
+  margin-bottom: 12px;
+}
+
+.package-list {
+  flex: 1;
+  margin-bottom: 25px;
+  list-style: none;
+}
+
+.package-list li {
+  color: var(--body);
+  font-size: .82rem;
+  padding: 8px 0;
+  border-bottom: 1px solid #F0F3F8;
+}
+
+.package-list li::before {
+  content: "✓";
+  color: var(--gold-dark);
+  font-weight: 800;
+  margin-right: 9px;
+}
+
+.package-note {
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--blue-light);
+  color: var(--navy);
+  font-size: .77rem;
+  margin-bottom: 20px;
+}
+
+.package-card .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.package-disclaimer {
+  text-align: center;
+  font-size: .76rem;
+  color: var(--muted);
+  margin-top: 25px;
+}
+
+/* VIRTUAL ASSISTANT */
+
+.assistant {
+  background: white;
+}
+
+.assistant-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.assistant-image img {
+  height: 430px;
+  border-radius: 16px;
+}
+
+.assistant-content h2 {
+  color: var(--navy);
+  font-size: 2.3rem;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.assistant-content p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.assistant-list {
+  list-style: none;
+}
+
+.assistant-list li {
+  color: var(--navy);
+  font-size: .9rem;
+  font-weight: 700;
+  padding: 7px 0;
+}
+
+.assistant-highlight {
+  background: var(--blue-light);
+  border-left: 4px solid var(--gold);
+  padding: 15px;
+  border-radius: 8px;
+  color: var(--navy);
+  margin-top: 22px;
+  font-size: .85rem;
+}
+
+/* WHY US */
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.why-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 23px;
+}
+
+.why-icon {
+  font-size: 2rem;
+  margin-bottom: 13px;
+}
+
+.why-card h3 {
+  color: var(--navy);
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.why-card p {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* CTA */
+
+.cta {
+  background: linear-gradient(120deg, #0B1F4B, #2455A4);
+  padding: 65px 0;
+  text-align: center;
+}
+
+.cta h2 {
+  color: white;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.25;
+  max-width: 750px;
+  margin: auto;
+}
+
+.cta p {
+  color: #DCE4F0;
+  margin: 15px auto 25px;
+  max-width: 600px;
+}
+
+/* FAQ */
+
+.faq {
+  max-width: 850px;
+  margin: auto;
+}
+
+.faq details {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 19px;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: .9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--gold-dark);
+  font-size: 1.3rem;
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq details p {
+  padding: 0 19px 19px;
+  color: var(--muted);
+  font-size: .87rem;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px;
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact-box h3 {
+  color: var(--navy);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: white;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  padding: 55px 0;
+}
+
+.footer-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.footer-logo span {
+  color: var(--gold);
+}
+
+.footer-about {
+  color: #C8D4E8;
+  font-size: .84rem;
+  margin-top: 12px;
+  max-width: 280px;
+}
+
+.footer-column h4 {
+  font-size: .9rem;
+  margin-bottom: 14px;
+}
+
+.footer-column a {
+  display: block;
+  color: #C8D4E8;
+  font-size: .82rem;
+  padding: 5px 0;
+  transition: .2s;
+}
+
+.footer-column a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.16);
+  text-align: center;
+  color: #C8D4E8;
+  font-size: .76rem;
+  padding: 18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+  .nav-menu {
+    gap: 12px;
+  }
+
+  .nav-menu a {
+    font-size: .72rem;
+  }
+
+  .nav-actions .btn {
+    display: none;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .package-card.featured {
+    transform: none;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 767px) {
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .navbar {
+    min-height: 68px;
+  }
+
+  .nav-menu,
+  .nav-actions {
+    display: none;
+  }
+
+  #burger {
+    display: block;
+    margin-left: auto;
+  }
+
+  #mobile-menu.open {
+    display: block;
+  }
+
+  .hero-content {
+    padding: 80px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .hero-stats {
+    gap: 20px;
+  }
+
+  .intro-grid,
+  .assistant-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .intro-image img,
+  .assistant-image img {
+    height: 300px;
+  }
+
+  .intro-content h2,
+  .assistant-content h2 {
+    font-size: 1.9rem;
+  }
+
+  .destination-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .destination-card {
+    min-height: 260px;
+  }
+
+  .destination-info {
+    padding: 14px;
+  }
+
+  .destination-info h3 {
+    font-size: 1.05rem;
+  }
+
+  .destination-info p {
+    font-size: .72rem;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .experience-card img {
+    height: 145px;
+  }
+
+  .experience-content {
+    padding: 15px;
+  }
+
+  .ebook-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ebook-card img {
+    height: 135px;
+  }
+
+  .ebook-info {
+    padding: 13px;
+  }
+
+  .ebook-info h3 {
+    font-size: .87rem;
+  }
+
+  .ebook-info p {
+    font-size: .75rem;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card {
+    padding: 23px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .why-card {
+    padding: 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 40px 0;
+  }
+}
+
+@media(max-width: 390px) {
+  .destination-grid,
+  .experience-grid,
+  .ebook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-card {
+    min-height: 290px;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="logo">
+      Jelajah<span>Nusa</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="destinasi.html">Destinations</a>
+      <a href="panduan.html">E-Books</a>
+      <a href="packages.html">Travel Packages</a>
+      <a href="assistant.html">Virtual Assistant</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="language lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">
+        🌐 <strong>MY</strong> / ID
+      </button>
+      <a href="packages.html" class="btn">Explore Packages</a>
+    </div>
+
+    <button id="burger" aria-label="Open navigation"
+      aria-expanded="false" aria-controls="mobile-menu">
+      ☰
+    </button>
+
+  </div>
+
+  <nav id="mobile-menu" aria-label="Mobile navigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="destinasi.html">Destinations</a>
+    <a href="panduan.html">E-Books</a>
+    <a href="packages.html">Travel Packages</a>
+    <a href="assistant.html">Virtual Assistant</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <button type="button" class="lang-toggle mobile-lang-btn" onclick="toggleLanguage()" aria-label="Switch language">
+      🌐 <strong>MY</strong> / ID
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <span class="hero-label">YOUR GATEWAY TO INDONESIA</span>
+
+      <h1>
+        Discover Indonesia.<br>
+        <span>Explore Beyond</span><br>
+        Expectations.
+      </h1>
+
+      <p>
+        From tropical islands and breathtaking mountains to
+        cultural wonders and unforgettable local experiences.
+        Everything you need to explore Indonesia starts here.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="packages.html" class="btn">
+          Discover Our Packages →
+        </a>
+
+        <a href="destinasi.html" class="btn btn-outline">
+          Explore Indonesia
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="section" id="about">
+  <div class="container intro-grid">
+
+    <div class="intro-image">
+      <img
+        src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85"
+        alt="Beautiful tropical Bali Indonesia">
+
+      <div class="image-caption">
+        Indonesia — A country of thousands of islands and endless experiences.
+      </div>
+    </div>
+
+    <div class="intro-content">
+
+      <div class="eyebrow">WELCOME TO INDONESIA</div>
+
+      <h2>More Than a Destination. A Thousand Experiences.</h2>
+
+      <p>
+        Indonesia is an extraordinary archipelago made up of
+        thousands of islands, each offering its own landscapes,
+        traditions, flavours and adventures.
+      </p>
+
+      <p>
+        Whether you dream of relaxing on tropical beaches,
+        exploring ancient temples, hiking volcanic mountains,
+        discovering underwater worlds or enjoying local cuisine,
+        Indonesia has something special waiting for you.
+      </p>
+
+      <p>
+        JelajahNusa helps Malaysian travellers discover Indonesia
+        through practical travel guides, curated destination
+        information and personal virtual assistance.
+      </p>
+
+      <ul class="intro-list">
+        <li>✓ Stunning natural landscapes</li>
+        <li>✓ Rich cultural heritage and traditions</li>
+        <li>✓ Diverse culinary and halal food experiences</li>
+        <li>✓ Exciting outdoor and marine adventures</li>
+        <li>✓ Practical travel information for Malaysian visitors</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="section" id="destinations">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">EXPLORE THE ARCHIPELAGO</div>
+      <h2>Discover Indonesia's Most Beautiful Destinations</h2>
+      <p>
+        From famous holiday destinations to hidden natural wonders,
+        discover places that make Indonesia truly unforgettable.
+      </p>
+    </div>
+
+    <div class="destination-grid">
+
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=85" alt="Bali Indonesia">
+        <div class="destination-info">
+          <span>Island Escape</span>
+          <h3>Bali</h3>
+          <p>Beaches, temples, tropical resorts and island culture.</p>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=85" alt="Raja Ampat">
+        <div class="destination-info">
+          <span>Marine Paradise</span>
+          <h3>Raja Ampat</h3>
+          <p>Crystal-clear waters, coral reefs and spectacular islands.</p>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=800&q=85" alt="Borobudur Indonesia">
+        <div class="destination-info">
+          <span>Cultural Heritage</span>
+          <h3>Yogyakarta</h3>
+          <p>Ancient temples, traditional arts and Javanese heritage.</p>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=800&q=85" alt="Jakarta city">
+        <div class="destination-info">
+          <span>Urban Discovery</span>
+          <h3>Jakarta</h3>
+          <p>Modern city life, shopping and culinary experiences.</p>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=85" alt="Mount Bromo">
+        <div class="destination-info">
+          <span>Mountain Adventure</span>
+          <h3>Mount Bromo</h3>
+          <p>Volcanic landscapes and unforgettable sunrise views.</p>
+        </div>
+      </div>
+
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=85" alt="Labuan Bajo Indonesia">
+        <div class="destination-info">
+          <span>Island Adventure</span>
+          <h3>Labuan Bajo</h3>
+          <p>Komodo National Park, Padar Island and beautiful coastlines.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+
+<section class="section experience-section" id="experiences">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">EXPERIENCE INDONESIA</div>
+      <h2>What Makes Indonesia Special?</h2>
+      <p>
+        Discover different ways to experience Indonesia,
+        from cultural exploration to exciting outdoor adventures.
+      </p>
+    </div>
+
+    <div class="experience-grid">
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=85" alt="Indonesian nature">
+        <div class="experience-content">
+          <h3>Nature & Landscapes</h3>
+          <p>Explore mountains, waterfalls, tropical forests, lakes and spectacular natural scenery.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=85" alt="Indonesia beach">
+        <div class="experience-content">
+          <h3>Marine Adventures</h3>
+          <p>Experience snorkeling, diving, island hopping and the beauty of underwater ecosystems.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=700&q=85" alt="Indonesia culture">
+        <div class="experience-content">
+          <h3>Culture & Heritage</h3>
+          <p>Discover traditional villages, historical sites, local crafts and cultural celebrations.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=85" alt="Indonesian hiking">
+        <div class="experience-content">
+          <h3>Hiking & Trekking</h3>
+          <p>Challenge yourself with scenic mountain trails, volcanoes and outdoor adventures.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Indonesian food">
+        <div class="experience-content">
+          <h3>Local Culinary Experiences</h3>
+          <p>Taste Indonesia's diverse food culture, including regional specialities and halal options.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=700&q=85" alt="Indonesia accommodation">
+        <div class="experience-content">
+          <h3>Stay & Relax</h3>
+          <p>Find tropical resorts, hotels, guesthouses and unique accommodation experiences.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EBOOK COLLECTION -->
+
+<section class="section ebook-section" id="ebooks">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">OUR DIGITAL LIBRARY</div>
+      <h2>Your Complete Guide to Exploring Indonesia</h2>
+      <p>
+        Carefully organised digital travel guides designed
+        to help Malaysian travellers prepare, explore and
+        enjoy their Indonesian journey.
+      </p>
+    </div>
+
+    <div class="ebook-grid">
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=700&q=85" alt="Travel planning">
+        <div class="ebook-info">
+          <span class="ebook-number">GUIDE 01</span>
+          <h3>Malaysia to Indonesia Travel Guide</h3>
+          <p>Essential information, travel preparation and important tips for Malaysian visitors.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=700&q=85" alt="Immigration">
+        <div class="ebook-info">
+          <span class="ebook-number">GUIDE 02</span>
+          <h3>Immigration & Entry Requirements</h3>
+          <p>Travel documents, entry procedures, immigration rules and preparation.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=85" alt="Transportation">
+        <div class="ebook-info">
+          <span class="ebook-number">GUIDE 03</span>
+          <h3>Transportation & Travel Guide</h3>
+          <p>Learn about flights, trains, buses and local transportation in Indonesia.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=85" alt="Accommodation">
+        <div class="ebook-info">
+          <span class="ebook-number">GUIDE 04</span>
+          <h3>Accommodation Guide</h3>
+          <p>Discover hotels, accommodation options and useful booking considerations.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=85" alt="Hiking">
+        <div class="ebook-info">
+          <span class="ebook-number">ADVENTURE 01</span>
+          <h3>Hiking & Trekking Guide</h3>
+          <p>Explore hiking preparation, mountain adventures, equipment and safety tips.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=85" alt="Snorkeling and diving">
+        <div class="ebook-info">
+          <span class="ebook-number">ADVENTURE 02</span>
+          <h3>Snorkeling & Diving Guide</h3>
+          <p>Discover marine destinations, underwater activities and preparation tips.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=700&q=85" alt="Raja Ampat">
+        <div class="ebook-info">
+          <span class="ebook-number">DESTINATION 01</span>
+          <h3>Wonderful Indonesia</h3>
+          <p>A journey through Indonesia's extraordinary landscapes and destinations.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=85" alt="Bali">
+        <div class="ebook-info">
+          <span class="ebook-number">DESTINATION 02</span>
+          <h3>Bali Travel Escape</h3>
+          <p>Discover beaches, temples, resorts and cultural experiences in Bali.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=700&q=85" alt="Yogyakarta">
+        <div class="ebook-info">
+          <span class="ebook-number">DESTINATION 03</span>
+          <h3>Java Cultural Journey</h3>
+          <p>Explore Java's historical landmarks, cultural heritage and local traditions.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=700&q=85" alt="Eastern Indonesia">
+        <div class="ebook-info">
+          <span class="ebook-number">DESTINATION 04</span>
+          <h3>Eastern Indonesia Discovery</h3>
+          <p>Discover Labuan Bajo, Komodo and the remarkable islands of Eastern Indonesia.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=85" alt="Lombok">
+        <div class="ebook-info">
+          <span class="ebook-number">DESTINATION 05</span>
+          <h3>Tropical Island Paradise</h3>
+          <p>Discover Lombok, the Gili Islands and Indonesia's tropical coastal escapes.</p>
+        </div>
+      </div>
+
+      <div class="ebook-card">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Hidden natural destinations">
+        <div class="ebook-info">
+          <span class="ebook-number">DESTINATION 06</span>
+          <h3>Hidden Gems of Indonesia</h3>
+          <p>Find lesser-known destinations, local experiences and unique places to explore.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+      <a href="panduan.html" class="btn btn-blue">
+        Explore All E-Books →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PACKAGES -->
+
+<section class="section package-section" id="packages">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">CHOOSE YOUR EXPERIENCE</div>
+      <h2>Find the Perfect Travel Guide Package</h2>
+      <p>
+        Whether you need essential travel information,
+        exciting outdoor adventure guides or a complete
+        Indonesian travel library, we have a package for you.
+      </p>
+    </div>
+
+    <div class="package-grid">
+
+      <div class="package-card">
+        <span class="package-label">STARTER PACKAGE</span>
+        <h3>PACKAGE I</h3>
+        <p class="package-subtitle">Explore Indonesia Basic</p>
+
+        <div class="price">Rp99,000</div>
+        <div class="price-myr">Approximately RM23</div>
+
+        <div class="package-divider"></div>
+
+        <h4>INCLUDED IN THIS PACKAGE</h4>
+
+        <ul class="package-list">
+          <li>Malaysia to Indonesia Travel Guide</li>
+          <li>Immigration & Entry Requirements Guide</li>
+          <li>Transportation & Travel Guide</li>
+          <li>Accommodation Guide</li>
+        </ul>
+
+        <div class="package-note">
+          <strong>4 Digital E-Books</strong><br>
+          Essential information for planning your trip to Indonesia.
+        </div>
+
+        <a href="packages.html" class="btn btn-blue">Get Package I →</a>
+      </div>
+
+      <div class="package-card featured">
+        <span class="package-label">ADVENTURE PACKAGE</span>
+        <h3>PACKAGE II</h3>
+        <p class="package-subtitle">Explore Indonesia Adventure</p>
+
+        <div class="price">Rp299,000</div>
+        <div class="price-myr">Approximately RM69</div>
+
+        <div class="package-divider"></div>
+
+        <h4>EVERYTHING IN PACKAGE I, PLUS:</h4>
+
+        <ul class="package-list">
+          <li>All 4 Essential Travel Guides</li>
+          <li>Hiking & Trekking Guide</li>
+          <li>Snorkeling & Diving Guide</li>
+          <li>1-Hour Virtual Assistant Session</li>
+        </ul>
+
+        <div class="package-note">
+          <strong>6 Digital E-Books + 1 Hour Virtual Assistant</strong><br>
+          Perfect for travellers seeking outdoor and marine adventures.
+        </div>
+
+        <a href="packages.html" class="btn">Get Package II →</a>
+      </div>
+
+      <div class="package-card">
+        <span class="package-label">COMPLETE EXPERIENCE</span>
+        <h3>PACKAGE III</h3>
+        <p class="package-subtitle">Explore Indonesia Ultimate</p>
+
+        <div class="price">Rp599,000</div>
+        <div class="price-myr">Approximately RM140</div>
+
+        <div class="package-divider"></div>
+
+        <h4>EVERYTHING IN PACKAGE I & II, PLUS:</h4>
+
+        <ul class="package-list">
+          <li>All 4 Essential Travel Guides</li>
+          <li>Hiking & Trekking Guide</li>
+          <li>Snorkeling & Diving Guide</li>
+          <li>6 Exclusive Indonesia Destination Guides</li>
+          <li>3-Hour Virtual Assistant Session</li>
+        </ul>
+
+        <div class="package-note">
+          <strong>12 Digital E-Books + 3 Hours Virtual Assistant</strong><br>
+          The complete collection for discovering Indonesia.
+        </div>
+
+        <a href="packages.html" class="btn btn-blue">Get Package III →</a>
+      </div>
+
+    </div>
+
+    <p class="package-disclaimer">
+      *Prices are listed in Indonesian Rupiah (IDR). Malaysian Ringgit (MYR)
+      prices are approximate and may vary depending on exchange rates.
+      Please confirm the final payment amount before purchase.
+    </p>
+
+  </div>
+</section>
+
+<!-- VIRTUAL ASSISTANT -->
+
+<section class="section assistant" id="assistant">
+  <div class="container assistant-grid">
+
+    <div class="assistant-image">
+      <img
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+        alt="Personal travel assistance">
+    </div>
+
+    <div class="assistant-content">
+
+      <div class="eyebrow">PERSONAL TRAVEL SUPPORT</div>
+
+      <h2>Need Help Planning Your Indonesian Adventure?</h2>
+
+      <p>
+        Get additional guidance through our Virtual Assistant
+        service. Ask questions, discuss destinations and get
+        help understanding the travel information you need
+        before exploring Indonesia.
+      </p>
+
+      <ul class="assistant-list">
+        <li>✓ Destination recommendations</li>
+        <li>✓ Travel itinerary discussions</li>
+        <li>✓ Transportation and accommodation guidance</li>
+        <li>✓ Hiking, snorkeling and diving information</li>
+        <li>✓ General travel preparation assistance</li>
+      </ul>
+
+      <div class="assistant-highlight">
+        <strong>Available with selected packages:</strong><br>
+        Package II includes 1 hour of Virtual Assistant service.
+        Package III includes 3 hours of Virtual Assistant service.
+      </div>
+
+      <a href="assistant.html" class="btn btn-blue" style="margin-top:22px;">
+        Explore Virtual Assistant →
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY JELAJAHNUSA -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">WHY JELAJAHNUSA</div>
+      <h2>Your Journey Starts With Better Preparation</h2>
+      <p>
+        We bring essential travel information together
+        in one convenient digital experience.
+      </p>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <div class="why-icon">📚</div>
+        <h3>Practical Digital Guides</h3>
+        <p>Access organised travel information in convenient digital e-book formats.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">🌏</div>
+        <h3>Explore More Destinations</h3>
+        <p>Discover Indonesia beyond the usual tourist destinations.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>Personal Assistance</h3>
+        <p>Get additional travel guidance through our Virtual Assistant service.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">✈️</div>
+        <h3>Travel With Confidence</h3>
+        <p>Prepare your journey with useful information before your departure.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+  <div class="container">
+
+    <h2>Indonesia Is Waiting. Your Adventure Starts Here.</h2>
+
+    <p>
+      Discover amazing destinations, experience different cultures
+      and prepare for an unforgettable journey with JelajahNusa.
+    </p>
+
+    <a href="#packages" class="btn">Choose Your Travel Package →</a>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section" id="faq">
+  <div class="container faq">
+
+    <div class="section-heading">
+      <div class="eyebrow">FREQUENTLY ASKED QUESTIONS</div>
+      <h2>Everything You Need to Know</h2>
+      <p>
+        Find answers to common questions about our digital
+        travel guides and Virtual Assistant services.
+      </p>
+    </div>
+
+    <details>
+      <summary>What is JelajahNusa?</summary>
+      <p>
+        JelajahNusa is a digital travel guide service designed
+        to help Malaysian travellers discover and prepare
+        for their journey to Indonesia.
+      </p>
+    </details>
+
+    <details>
+      <summary>What is included in Package I?</summary>
+      <p>
+        Package I includes four digital e-books covering
+        travel preparation, immigration requirements,
+        transportation and accommodation in Indonesia.
+      </p>
+    </details>
+
+    <details>
+      <summary>What is the difference between Package II and III?</summary>
+      <p>
+        Package II includes six e-books and one hour of
+        Virtual Assistant service. Package III includes
+        twelve e-books and three hours of Virtual Assistant
+        service, including six additional destination guides.
+      </p>
+    </details>
+
+    <details>
+      <summary>Are the e-books available digitally?</summary>
+      <p>
+        Yes. All guides are provided in digital format.
+        Delivery instructions and access details will
+        be provided after purchase confirmation.
+      </p>
+    </details>
+
+    <details>
+      <summary>What can I ask the Virtual Assistant?</summary>
+      <p>
+        You can discuss destination recommendations,
+        itinerary planning, transportation, accommodation,
+        outdoor activities and general travel preparation.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do Malaysian travellers need a visa to enter Indonesia?</summary>
+      <p>
+        Visa requirements depend on nationality, passport
+        and travel purpose. Malaysian passport holders may
+        qualify for visa-free short visits under applicable
+        rules. Always verify the latest requirements through
+        official Indonesian immigration channels before departure.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I pay in Malaysian Ringgit?</summary>
+      <p>
+        Please contact our team to confirm available payment
+        methods and the final amount in Malaysian Ringgit.
+        Listed MYR prices are approximate conversions.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can JelajahNusa book flights and hotels for me?</summary>
+      <p>
+        Our digital guides and Virtual Assistant provide
+        travel information and planning guidance. Actual
+        booking arrangements depend on the services
+        separately offered and confirmed by our team.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+  <div class="container">
+
+    <div class="contact-box">
+      <div class="eyebrow">LET'S PLAN YOUR JOURNEY</div>
+
+      <h3>Ready to Explore Indonesia?</h3>
+
+      <p>
+        Have questions about our e-book packages or
+        Virtual Assistant services? Get in touch with
+        the JelajahNusa team.
+      </p>
+
+      <a href="contact.html" class="btn btn-blue">
+        Contact JelajahNusa →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-bottom">
+    © 2026 JelajahNusa. All Rights Reserved. Discover Indonesia, Your Way.
+  </div>
+</footer>
+
+<script>
+const burger = document.getElementById("burger");
+const mobileMenu = document.getElementById("mobile-menu");
+
+burger.addEventListener("click", function() {
+  const isOpen = mobileMenu.classList.toggle("open");
+
+  burger.setAttribute("aria-expanded", String(isOpen));
+  burger.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+  burger.textContent = isOpen ? "✕" : "☰";
+});
+
+mobileMenu.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    mobileMenu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open navigation");
+    burger.textContent = "☰";
+  });
+});
+</script>
+<script src="lang.js"></script>
+
+</body>
+</html>
