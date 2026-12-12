@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F4B">
+
+<title>Destinations | JelajahNusa</title>
+<meta name="description" content="Discover Indonesia's beautiful destinations with JelajahNusa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #0B1F4B;
+    --navy-dark: #071630;
+    --gold: #E9B94F;
+    --cream: #F8F7F3;
+    --white: #FFFFFF;
+    --text: #26334B;
+    --muted: #7C8798;
+    --border: #E8EAF0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span,
+.footer-brand h3 span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #596579;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--navy);
+}
+
+.nav-links a.active {
+    position: relative;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lang-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.lang-toggle:hover {
+    border-color: var(--navy);
+    background: #F4F6FA;
+}
+
+.nav-button {
+    background: var(--navy);
+    color: white;
+    padding: 12px 21px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.nav-button:hover {
+    background: #17366F;
+}
+
+.burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--navy);
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu {
+    display: none;
+    background: white;
+    padding: 10px 7% 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu.open {
+    display: block;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 13px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu .mobile-lang {
+    margin-top: 14px;
+    display: inline-block;
+}
+
+.mobile-menu .mobile-cta {
+    margin-top: 15px;
+    text-align: center;
+    background: var(--navy);
+    color: white;
+    padding: 13px;
+    border-radius: 5px;
+    border-bottom: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 460px;
+    background:
+        linear-gradient(90deg, rgba(5,19,47,.85), rgba(5,19,47,.25)),
+        url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 1180px;
+    width: 100%;
+    margin: auto;
+    padding: 80px 32px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 67px);
+    line-height: 1.15;
+    letter-spacing: -2.5px;
+    max-width: 700px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.82);
+    max-width: 570px;
+}
+
+/* INTRO */
+
+.intro {
+    padding: 80px 0 55px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: 35px;
+    color: var(--navy);
+    letter-spacing: -1.2px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+/* DESTINATION GALLERY */
+
+.destination-section {
+    padding: 10px 0 95px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.destination-card {
+    position: relative;
+    height: 330px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--navy);
+    cursor: default;
+    isolation: isolate;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.07);
+}
+
+.destination-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(5,19,47,0) 25%,
+        rgba(5,19,47,.28) 50%,
+        rgba(5,19,47,.92) 100%
+    );
+    z-index: 1;
+}
+
+.destination-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    color: white;
+    z-index: 2;
+}
+
+.destination-region {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.destination-info h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    margin-bottom: 9px;
+}
+
+.destination-info p {
+    color: rgba(255,255,255,.82);
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 340px;
+}
+
+/* CTA */
+
+.cta-section {
+    background: var(--navy);
+    padding: 80px 7%;
+    text-align: center;
+    color: white;
+}
+
+.cta-section h2 {
+    font-size: 35px;
+    line-height: 1.4;
+    max-width: 700px;
+    margin: auto;
+    letter-spacing: -1px;
+}
+
+.cta-section p {
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+    line-height: 1.9;
+    max-width: 590px;
+    margin: 20px auto 27px;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 15px 27px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.cta-button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy-dark);
+    color: white;
+    padding: 50px 10% 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-brand h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.footer-brand p {
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-links h4 {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.footer-links a {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 12px;
+    transition: .2s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 10px;
+    color: rgba(255,255,255,.4);
+}
+
+/* FLOATING WHATSAPP */
+
+.wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, .38);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.wa-float:hover {
+    background: #20BD5A;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, .48);
+}
+
+.wa-float svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 16px;
+        font-size: 10px;
+    }
+
+    .nav-button {
+        padding: 11px 14px;
+        font-size: 10px;
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destination-card {
+        height: 320px;
+    }
+}
+
+@media(max-width: 850px) {
+    .nav-links,
+    .nav-right {
+        display: none;
+    }
+
+    .burger {
+        display: flex;
+        margin-left: auto;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        height: 72px;
+        padding: 0 6%;
+    }
+
+    .hero {
+        min-height: 410px;
+    }
+
+    .hero-content {
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.6px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .intro {
+        padding: 65px 7% 45px;
+    }
+
+    .intro h2 {
+        font-size: 27px;
+    }
+
+    .destination-section {
+        padding: 10px 0 65px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .destination-card {
+        height: 310px;
+    }
+
+    .destination-info {
+        padding: 22px;
+    }
+
+    .destination-info h2 {
+        font-size: 23px;
+    }
+
+    .cta-section {
+        padding: 65px 7%;
+    }
+
+    .cta-section h2 {
+        font-size: 27px;
+    }
+
+    footer {
+        padding: 45px 7% 22px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        line-height: 1.8;
+    }
+
+    .wa-float {
+        bottom: 18px;
+        right: 18px;
+        padding: 13px;
+    }
+
+    .wa-float span {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+        Jelajah<span>Nusa.</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="destinasi.html" class="active">Destinations</a>
+        <a href="panduan.html">E-Books</a>
+        <a href="packages.html">Travel Packages</a>
+        <a href="assistant.html">Virtual Assistant</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-right">
+        <button type="button" class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">
+            🌐 <strong>MY</strong> / ID
+        </button>
+        <a href="packages.html" class="nav-button">
+            Explore Our Packages
+        </a>
+    </div>
+
+    <button class="burger" id="burger"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+</nav>
+
+<!-- MOBILE NAVIGATION -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+    <a href="index.html">Home</a>
+    <a href="destinasi.html">Destinations</a>
+    <a href="panduan.html">E-Books</a>
+    <a href="packages.html">Travel Packages</a>
+    <a href="assistant.html">Virtual Assistant</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+
+    <button type="button" class="lang-toggle mobile-lang" onclick="toggleLanguage()" aria-label="Switch language">
+        🌐 <strong>MY</strong> / ID
+    </button>
+
+    <a href="packages.html" class="mobile-cta">
+        Explore Our Packages
+    </a>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Discover Indonesia
+        </div>
+
+        <h1>
+            Find the Place That
+            <span>Speaks to Your Soul.</span>
+        </h1>
+
+        <p>
+            From vibrant cities and cultural heritage to hidden tropical
+            islands and breathtaking mountain landscapes, discover
+            Indonesia's most remarkable destinations.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            Explore the Archipelago
+        </div>
+
+        <h2>Where Will Your Journey Take You?</h2>
+
+        <p>
+            Every destination has a story waiting to be discovered.
+            Explore Indonesia's iconic cities, tropical islands,
+            cultural treasures, and majestic mountains.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- DESTINATION GALLERY -->
+
+<section class="destination-section">
+
+    <div class="wrap">
+
+        <div class="destination-grid">
+
+            <!-- JAKARTA -->
+            <article class="destination-card">
+                <img
+                    src="https://images.unsplash.com/photo-1617689434607-5f7a2c3f5e47?auto=format&fit=crop&w=1200&q=85"
+                    alt="Jakarta city skyline and urban landscape"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Special Capital Region</div>
+                    <h2>Jakarta</h2>
+                    <p>
+                        Explore Indonesia's capital, from the iconic
+                        Monas monument to historic Kota Tua and its
+                        vibrant metropolitan lifestyle.
+                    </p>
+                </div>
+            </article>
+
+            <!-- BANDUNG -->
+            <article class="destination-card">
+                <img
+                    src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1200&q=85"
+                    alt="Bandung highland scenery"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">West Java</div>
+                    <h2>Bandung</h2>
+                    <p>
+                        Discover cool mountain air, scenic tea plantations,
+                        volcanic landscapes, and charming cafés.
+                    </p>
+                </div>
+            </article>
+
+            <!-- YOGYAKARTA -->
+            <article class="destination-card">
+                <img
+                    src="https://cdn.theabroadguide.com/media/yogyakarta-borobudur-temple-and-prambanan-temple-t885421-1.jpg"
+                    alt="Borobudur Temple in Yogyakarta"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Special Region of Yogyakarta</div>
+                    <h2>Yogyakarta</h2>
+                    <p>
+                        Experience Javanese heritage, magnificent temples,
+                        traditional batik, and authentic local cuisine.
+                    </p>
+                </div>
+            </article>
+
+            <!-- BALI -->
+            <article class="destination-card">
+                <img
+                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85"
+                    alt="Bali tropical temple and landscape"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Bali</div>
+                    <h2>Bali</h2>
+                    <p>
+                        Unwind among tropical beaches, lush rice terraces,
+                        sacred temples, and breathtaking sunsets.
+                    </p>
+                </div>
+            </article>
+
+            <!-- RAJA AMPAT -->
+            <article class="destination-card">
+                <img
+                    src="https://necvlggenujydiokngfg.supabase.co/storage/v1/object/public/nomadays-images/photos/ad48f8b2-cf3f-44e6-9b93-b09b9041b088/content/6d99c11f-de80-491b-a524-20d3d1cb997a/cd539b62-8987-4715-bf53-e648a2b9b5a4.png"
+                    alt="Raja Ampat turquoise lagoons and karst islands"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Southwest Papua</div>
+                    <h2>Raja Ampat</h2>
+                    <p>
+                        Explore stunning karst islands, crystal-clear
+                        lagoons, vibrant coral reefs, and marine life.
+                    </p>
+                </div>
+            </article>
+
+            <!-- LABUAN BAJO -->
+            <article class="destination-card">
+                <img
+                    src="https://ak-d.tripcdn.com/images/100b170000011fmqb486F.jpg"
+                    alt="Padar Island in Komodo National Park"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">East Nusa Tenggara</div>
+                    <h2>Labuan Bajo</h2>
+                    <p>
+                        Discover Komodo National Park, dramatic island
+                        views, pink beaches, and unforgettable sailing.
+                    </p>
+                </div>
+            </article>
+
+            <!-- BANDA NEIRA -->
+            <article class="destination-card">
+                <img
+                    src="https://picture.triptrus.com/picture/l36268"
+                    alt="Banda Neira harbor and surrounding islands"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Central Maluku</div>
+                    <h2>Banda Neira</h2>
+                    <p>
+                        Journey through spice island history, colonial
+                        architecture, peaceful harbors, and volcanic views.
+                    </p>
+                </div>
+            </article>
+
+            <!-- MOUNT BROMO -->
+            <article class="destination-card">
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85"
+                    alt="Mount Bromo sunrise and volcanic landscape"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">East Java</div>
+                    <h2>Mount Bromo</h2>
+                    <p>
+                        Witness golden sunrises, volcanic craters,
+                        and the spectacular Sea of Sand.
+                    </p>
+                </div>
+            </article>
+
+            <!-- MOUNT RINJANI -->
+            <article class="destination-card">
+                <img
+                    src="https://www.trekkingrinjani.com/mendakigunungrinjani/images/danau-segara-anak1.jpg"
+                    alt="Segara Anak crater lake at Mount Rinjani"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Lombok, West Nusa Tenggara</div>
+                    <h2>Mount Rinjani</h2>
+                    <p>
+                        Experience challenging trekking trails, dramatic
+                        volcanic scenery, and the beautiful Segara Anak lake.
+                    </p>
+                </div>
+            </article>
+
+            <!-- MOUNT MERBABU -->
+            <article class="destination-card">
+                <div class="destination-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=85"
+                        alt="Mountain scenery and nature around Mount Merbabu"
+                        loading="lazy">
+                </div>
+
+                <div class="destination-info">
+                    <div class="destination-region">Central Java</div>
+                    <h2>Mount Merbabu</h2>
+                    <p>
+                        Explore rolling savannas, scenic hiking trails,
+                        and panoramic views of the Central Java highlands.
+                    </p>
+                </div>
+            </article>
+
+            <!-- KAWAH IJEN -->
+            <article class="destination-card">
+                <img
+                    src="https://d36tnp772eyphs.cloudfront.net/blogs/1/2018/07/Kawah-Ijen.jpg"
+                    alt="Turquoise crater lake at Kawah Ijen"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">East Java</div>
+                    <h2>Kawah Ijen</h2>
+                    <p>
+                        Admire the extraordinary turquoise crater lake
+                        and unique volcanic scenery of East Java.
+                    </p>
+                </div>
+            </article>
+
+            <!-- KARIMUN JAWA -->
+            <article class="destination-card">
+                <img
+                    src="https://media.licdn.com/dms/image/v2/C5612AQHyL1DiFQtkcw/article-cover_image-shrink_720_1280/0/1520196125561?e=2147483647&t=gt091Mc41fihbjtd9ja0tk0lnr5p4x2Tav87YkiXF_0&v=beta"
+                    alt="Karimunjawa tropical island and turquoise waters"
+                    loading="lazy">
+
+                <div class="destination-info">
+                    <div class="destination-region">Central Java</div>
+                    <h2>Karimun Jawa</h2>
+                    <p>
+                        Escape to pristine beaches, coral reefs,
+                        turquoise waters, and peaceful tropical islands.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+
+    <div class="eyebrow">
+        Start Your Adventure
+    </div>
+
+    <h2>Your Indonesian Journey Starts Here.</h2>
+
+    <p>
+        Need help deciding where to go?
+        Explore our curated travel packages or connect
+        with our Virtual Assistant for travel guidance.
+    </p>
+
+    <a href="packages.html" class="cta-button">
+        EXPLORE TRAVEL PACKAGES →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+            <h3>Jelajah<span>Nusa.</span></h3>
+
+            <p>
+                Your digital travel companion to discovering
+                the beauty of Indonesia. Made for curious
+                travellers ready to explore more.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Explore</h4>
+            <a href="destinasi.html">Destinations</a>
+            <a href="panduan.html">E-Books</a>
+            <a href="packages.html">Travel Packages</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Discover</h4>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="assistant.html">Virtual Assistant</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 JelajahNusa. All rights reserved.</span>
+        <span>Discover Indonesia, Your Way.</span>
+    </div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/6285281029801?text=Halo%20JelajahNusa!%20Saya%20tertarik%20mengetahui%20lebih%20lanjut%20tentang%20panduan%20wisata%20Indonesia."
+   class="wa-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat WhatsApp dengan JelajahNusa">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.788-1.78a12.74 12.74 0 0 0 6.116 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.438h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.028 1.056 1.076-3.928-.252-.402a10.583 10.583 0 0 1-1.622-5.654c0-5.862 4.77-10.632 10.634-10.632 2.84 0 5.51 1.106 7.516 3.114a10.562 10.562 0 0 1 3.112 7.522c0 5.864-4.772 10.634-10.64 10.634zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+  </svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+const burger = document.getElementById("burger");
+const mobileMenu = document.getElementById("mobileMenu");
+
+burger.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.toggle("open");
+
+    burger.setAttribute("aria-expanded", isOpen);
+    burger.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+    burger.textContent = isOpen ? "✕" : "☰";
+});
+
+mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Open navigation menu");
+        burger.textContent = "☰";
+    });
+});
+</script>
+<script src="lang.js"></script>
+
+</body>
+</html>
