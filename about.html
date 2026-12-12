@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1F4B">
+
+<title>About Us | JelajahNusa</title>
+<meta name="description" content="Get to know JelajahNusa, your digital travel companion for discovering Indonesia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #0B1F4B;
+    --navy-dark: #071630;
+    --gold: #E9B94F;
+    --cream: #F8F7F3;
+    --text: #26334B;
+    --muted: #7C8798;
+    --border: #E4E8EF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #596579;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lang-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.lang-toggle:hover {
+    border-color: var(--navy);
+    background: #F4F6FA;
+}
+
+.nav-button {
+    background: var(--navy);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.nav-button:hover {
+    background: #17366F;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 530px;
+    background:
+    linear-gradient(90deg, rgba(5,19,47,.88), rgba(5,19,47,.3)),
+    url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.15;
+    letter-spacing: -2.5px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.8);
+    max-width: 540px;
+}
+
+/* INTRO */
+
+.intro {
+    padding: 105px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: white;
+}
+
+.intro-image {
+    position: relative;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 25px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 20px 25px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.intro-content h2 {
+    font-size: 37px;
+    line-height: 1.3;
+    color: var(--navy);
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+}
+
+.intro-content p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+/* MISSION */
+
+.mission {
+    padding: 100px 10%;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.mission .eyebrow {
+    margin-bottom: 18px;
+}
+
+.mission h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.4;
+}
+
+.mission p {
+    max-width: 650px;
+    margin: 22px auto 0;
+    color: rgba(255,255,255,.65);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* VALUES */
+
+.values {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    color: var(--navy);
+    letter-spacing: -1px;
+    margin-bottom: 13px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.value-card {
+    padding: 35px 28px;
+    background: white;
+    border: 1px solid #ECEEF2;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(11,31,75,.07);
+}
+
+.value-number {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.value-card h3 {
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 14px;
+}
+
+.value-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* DESTINATION */
+
+.destination {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    min-height: 430px;
+}
+
+.destination-image {
+    background:
+    url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85')
+    center/cover;
+}
+
+.destination-content {
+    padding: 85px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.destination-content h2 {
+    font-size: 34px;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 20px;
+}
+
+.destination-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 27px;
+}
+
+.cta-button {
+    display: inline-block;
+    width: fit-content;
+    padding: 15px 25px;
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    border-radius: 4px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy-dark);
+    color: white;
+    padding: 55px 10% 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-brand h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.footer-brand h3 span {
+    color: var(--gold);
+}
+
+.footer-brand p {
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-links h4 {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.footer-links a {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 12px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 10px;
+    color: rgba(255,255,255,.4);
+}
+
+/* FLOATING WHATSAPP */
+
+.wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, .38);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.wa-float:hover {
+    background: #20BD5A;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, .48);
+}
+
+.wa-float svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 16px;
+        font-size: 12px;
+    }
+
+    .nav-button {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 820px) {
+    .navbar {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(11,31,75,.06);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .intro {
+        padding: 70px 7%;
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .intro-image img {
+        height: 300px;
+    }
+
+    .image-label {
+        right: -5px;
+    }
+
+    .intro-content h2,
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .mission {
+        padding: 75px 7%;
+    }
+
+    .mission h2 {
+        font-size: 27px;
+    }
+
+    .values {
+        padding: 75px 7%;
+    }
+
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-image {
+        min-height: 280px;
+    }
+
+    .destination-content {
+        padding: 65px 7%;
+    }
+
+    .destination-content h2 {
+        font-size: 29px;
+    }
+
+    footer {
+        padding: 45px 7% 22px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        line-height: 1.8;
+    }
+
+    .wa-float {
+        bottom: 18px;
+        right: 18px;
+        padding: 13px;
+    }
+
+    .wa-float span {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">Jelajah<span>Nusa.</span></a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="destinasi.html">Destinations</a>
+        <a href="panduan.html">E-Books</a>
+        <a href="packages.html">Travel Packages</a>
+        <a href="assistant.html">Virtual Assistant</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <button type="button" class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">
+            🌐 <strong>MY</strong> / ID
+        </button>
+        <a href="assistant.html" class="nav-button">Get Assistance</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Discover Our Story</div>
+        <h1>Bringing You Closer to <span>Indonesia.</span></h1>
+        <p>
+            More than just a travel guide, JelajahNusa is your companion
+            in discovering the beauty, culture, and unforgettable
+            experiences of Indonesia.
+        </p>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro">
+    <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1000&q=85" alt="Beautiful Indonesian landscape">
+        <div class="image-label">
+            EXPLORE MORE.<br>
+            EXPERIENCE MORE.
+        </div>
+    </div>
+
+    <div class="intro-content">
+        <div class="eyebrow">Who We Are</div>
+        <h2>Your Gateway to Exploring Indonesia.</h2>
+
+        <p>
+            JelajahNusa is a digital travel guide platform created
+            to help Malaysian travellers explore Indonesia with
+            greater confidence, convenience, and inspiration.
+        </p>
+
+        <p>
+            From breathtaking islands and tropical beaches to
+            mountain adventures and cultural destinations,
+            we bring essential travel information together
+            in one accessible place.
+        </p>
+
+        <p>
+            Through thoughtfully curated digital e-books,
+            travel packages, and virtual assistance,
+            we aim to make planning your Indonesian journey
+            easier and more enjoyable.
+        </p>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+    <div class="eyebrow">Our Mission</div>
+
+    <h2>
+        Making Every Journey to Indonesia
+        Easier, More Meaningful, and Memorable.
+    </h2>
+
+    <p>
+        We believe travelling should be exciting, not complicated.
+        Our mission is to provide accessible travel information
+        and practical guidance that connects travellers with
+        the best experiences Indonesia has to offer.
+    </p>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+    <div class="section-heading">
+        <div class="eyebrow">What We Stand For</div>
+        <h2>The JelajahNusa Experience</h2>
+        <p>Three things that shape the way we help you travel.</p>
+    </div>
+
+    <div class="value-grid">
+
+        <div class="value-card">
+            <div class="value-number">01 / ACCESSIBILITY</div>
+            <h3>Travel Made Simple</h3>
+            <p>
+                Easy-to-understand guides and useful information
+                designed to make travel planning more accessible
+                for everyone.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-number">02 / DISCOVERY</div>
+            <h3>Explore Beyond the Ordinary</h3>
+            <p>
+                Discover Indonesia's diverse destinations,
+                hidden gems, outdoor adventures, and
+                unique cultural experiences.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-number">03 / SUPPORT</div>
+            <h3>Guidance Along the Way</h3>
+            <p>
+                Get helpful travel insights and personalized
+                assistance to make your journey smoother
+                from planning to exploration.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DESTINATION CTA -->
+<section class="destination">
+    <div class="destination-image"></div>
+
+    <div class="destination-content">
+        <div class="eyebrow">Your Journey Starts Here</div>
+
+        <h2>Indonesia Is Waiting to Be Explored.</h2>
+
+        <p>
+            Whether you dream of island escapes, underwater
+            adventures, mountain trails, or cultural discoveries,
+            let JelajahNusa help you plan your next journey.
+        </p>
+
+        <a href="destinasi.html" class="cta-button">
+            EXPLORE DESTINATIONS →
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+
+        <div class="footer-brand">
+            <h3>Jelajah<span>Nusa.</span></h3>
+            <p>
+                Your digital travel companion to discovering
+                the beauty of Indonesia. Made for curious
+                travellers ready to explore more.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Explore</h4>
+            <a href="destinasi.html">Destinations</a>
+            <a href="panduan.html">E-Books</a>
+            <a href="packages.html">Travel Packages</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Discover</h4>
+            <a href="about.html">About Us</a>
+            <a href="assistant.html">Virtual Assistant</a>
+            <a href="index.html">Home</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 JelajahNusa. All rights reserved.</span>
+        <span>Discover Indonesia, Your Way.</span>
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/6285281029801?text=Halo%20JelajahNusa!%20Saya%20tertarik%20mengetahui%20lebih%20lanjut%20tentang%20panduan%20wisata%20Indonesia."
+   class="wa-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat WhatsApp dengan JelajahNusa">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.788-1.78a12.74 12.74 0 0 0 6.116 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.438h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.028 1.056 1.076-3.928-.252-.402a10.583 10.583 0 0 1-1.622-5.654c0-5.862 4.77-10.632 10.634-10.632 2.84 0 5.51 1.106 7.516 3.114a10.562 10.562 0 0 1 3.112 7.522c0 5.864-4.772 10.634-10.64 10.634zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+  </svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+</script>
+<script src="lang.js"></script>
+
+</body>
+</html>
